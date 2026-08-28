@@ -1,0 +1,58 @@
+plugins {
+	id 'java'
+	id 'org.springframework.boot' version '4.1.0'
+	id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'com.example'
+version = '0.0.1-SNAPSHOT'
+
+java {
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(17)
+	}
+}
+
+repositories {
+	mavenCentral()
+}
+
+dependencies {
+	// Web REST (Reemplaza a spring-boot-starter-webmvc)
+	implementation 'org.springframework.boot:spring-boot-starter-web'
+
+	// Persistencia y Driver PostgreSQL
+	implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+	implementation 'org.springframework.boot:spring-boot-starter-actuator'
+	runtimeOnly 'org.postgresql:postgresql'
+
+	// Integración con Redis (Agregada)
+	implementation 'org.springframework.boot:spring-boot-starter-data-redis'
+
+	// Integración con RabbitMQ (Agregada)
+	implementation 'org.springframework.boot:spring-boot-starter-amqp'
+
+	// Bean Validation para DTOs
+	implementation 'org.springframework.boot:spring-boot-starter-validation'
+
+	implementation 'org.mapstruct:mapstruct:1.5.5.Final'
+	annotationProcessor 'org.mapstruct:mapstruct-processor:1.5.5.Final'
+
+	// Importante: si usas Lombok junto con MapStruct, necesitas este puente
+	annotationProcessor 'org.projectlombok:lombok-mapstruct-binding:0.2.0'
+
+	// Lombok (Agregada: requiere compileOnly y annotationProcessor)
+	compileOnly 'org.projectlombok:lombok'
+	annotationProcessor 'org.projectlombok:lombok'
+
+	// Pruebas unitarias (Agrupa las utilidades de testing de Spring, JUnit 5 y Mockito)
+	testImplementation 'org.springframework.boot:spring-boot-starter-test'
+	testImplementation 'org.springframework.amqp:spring-rabbit-test' // Agregada para pruebas de RabbitMQ
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+
+
+}
+
+tasks.named('test') {
+	useJUnitPlatform()
+}
